@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circulation - Vélos partagés Nancy</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+          crossorigin=""/>
+    
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="stylesCirculations.css">
+</head>
+<body>
+    <header>
+        <h1>🚲 Circulation - Vélos partagés Nancy</h1>
+        <p class="subtitle">Décidez d'utiliser un vélo collectif en fonction de la météo, de la pollution et de la disponibilité</p>
+    </header>
+
+    <main>
+        <!-- Section de décision -->
+        <section id="decision-panel" class="card">
+            <h2>💡 Recommandation</h2>
+            <div id="recommendation" class="loading">
+                <div class="spinner"></div>
+                <p>Chargement des données...</p>
+            </div>
+        </section>
+
+        <!-- Ligne: Météo + Qualité de l'air -->
+        <div class="info-row">
+            <section id="weather-panel" class="card">
+                <h2>☁️ Météo actuelle</h2>
+                <div id="weather-data" class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <section id="air-quality-panel" class="card">
+                <h2>🌫️ Qualité de l'air</h2>
+                <div id="air-quality-data" class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Section Carte avec stations VeloLib -->
+        <section id="map-panel" class="card map-section">
+            <h2>📍 Stations VeloLib disponibles</h2>
+            <div id="map"></div>
+            <div id="location-info"></div>
+        </section>
+
+        <!-- Section Statistiques (pleine largeur) -->
+        <section id="stats-panel" class="card stats-section">
+            <h2>📊 Statistiques</h2>
+            <div id="stats-data">
+                <div class="stat-item">
+                    <span class="stat-label">Stations disponibles</span>
+                    <span class="stat-value" id="total-stations">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Vélos disponibles</span>
+                    <span class="stat-value" id="total-bikes">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Places libres</span>
+                    <span class="stat-value" id="total-stands">-</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section id="api-links" class="card">
+            <h3>🔗 APIs utilisées</h3>
+            <ul id="api-list">
+                <!-- Les liens seront ajoutés dynamiquement -->
+            </ul>
+        </section>
+        
+        <section id="credits" class="card">
+            <p><strong>Auteur :</strong> Julien DEFOLIE</p>
+            <p><strong>Dépôt Git :</strong> <a href="https://github.com/Kwilium54/circulations" target="_blank">https://github.com/Kwilium54/circulations</a></p>
+            <p><strong>Projet :</strong> Service Web et Interopérabilité - BUT3-S5</p>
+        </section>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+            crossorigin=""></script>
+    
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>

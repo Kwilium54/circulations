@@ -1,0 +1,498 @@
+/* ============================================
+   VARIABLES CSS
+   ============================================ */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --success-color: #22c55e;
+    --background: #f8fafc;
+    --card-background: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+/* ============================================
+   RESET ET BASE
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1d4ed8 100%);
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+header .subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   MAIN LAYOUT
+   ============================================ */
+main {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.card h2, .card h3 {
+    color: var(--text-primary);
+    margin-bottom: 0.875rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   DECISION 
+   ============================================ */
+#recommendation {
+    font-size: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+#recommendation.positive {
+    background: linear-gradient(135deg, #10b98140 0%, #22c55e40 100%);
+    border: 2px solid var(--success-color);
+    color: #166534;
+}
+
+#recommendation.negative {
+    background: linear-gradient(135deg, #ef444440 0%, #dc262640 100%);
+    border: 2px solid var(--danger-color);
+    color: #991b1b;
+}
+
+#recommendation.warning {
+    background: linear-gradient(135deg, #f59e0b40 0%, #f97316 40 100%);
+    border: 2px solid var(--warning-color);
+    color: #92400e;
+}
+
+/* ============================================
+   WEATHER 
+   ============================================ */
+#weather-data {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.weather-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--background);
+    border-radius: 6px;
+    border-left: 3px solid var(--primary-color);
+}
+
+.weather-icon {
+    font-size: 1.75rem;
+    flex-shrink: 0;
+}
+
+.weather-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.weather-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+.weather-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ============================================
+   AIR QUALITY 
+   ============================================ */
+#air-quality-data {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.air-quality-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+}
+
+.air-quality-info {
+    flex: 1;
+}
+
+.air-quality-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+    line-height: 1.2;
+}
+
+.air-quality-label {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.air-quality-details {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: var(--background);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    border-left: 3px solid var(--primary-color);
+}
+
+/* ============================================
+   MAP
+   ============================================ */
+#map {
+    height: 500px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+#location-info {
+    padding: 1rem;
+    background: var(--background);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   STATS
+   ============================================ */
+#stats-data {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--background);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.stat-item:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.05);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#api-links {
+    width: 100%;
+}
+
+#api-links ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+#api-links li {
+    padding: 1rem;
+    background: var(--background);
+    border-radius: 8px;
+    transition: var(--transition);
+    border-left: 4px solid var(--primary-color);
+}
+
+#api-links li:hover {
+    background: var(--primary-color);
+    transform: translateX(5px);
+}
+
+#api-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+    word-break: break-all;
+    font-size: 0.875rem;
+}
+
+#api-links li:hover a {
+    color: white;
+}
+
+#credits {
+    text-align: center;
+    width: 100%;
+}
+
+#credits p {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+#credits a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#credits a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   LEAFLET POPUP CUSTOM
+   ============================================ */
+.leaflet-popup-content {
+    margin: 1rem;
+    line-height: 1.6;
+}
+
+.popup-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.popup-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.popup-info:last-child {
+    border-bottom: none;
+}
+
+.popup-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.popup-value {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.popup-value.bikes {
+    color: var(--success-color);
+}
+
+.popup-value.stands {
+    color: var(--warning-color);
+}
+
+/* ============================================
+   ERROR STATE
+   ============================================ */
+.error {
+    padding: 1rem;
+    background: #fee2e2;
+    border: 2px solid var(--danger-color);
+    border-radius: 8px;
+    color: #991b1b;
+    text-align: center;
+}
+
+.error-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   MEDIA QUERIES - RESPONSIVE
+   ============================================ */
+
+/* Tablettes et mobiles */
+@media (max-width: 768px) {
+    header {
+        padding: 1.5rem 1rem;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    header .subtitle {
+        font-size: 0.875rem;
+    }
+    
+    main {
+        gap: 1rem;
+        margin: 1rem auto;
+    }
+    
+    .info-row,
+    #stats-data,
+    #weather-data,
+    #api-links ul {
+        grid-template-columns: 1fr;
+    }
+    
+    .card {
+        padding: 1rem;
+    }
+    
+    #map {
+        height: 400px;
+    }
+}
+
+/* Mobiles uniquement */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.25rem;
+    }
+    
+    #map {
+        height: 300px;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    #recommendation {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+}
+
+/* Desktop large */
+@media (min-width: 1200px) {
+    .info-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    #map {
+        height: 600px;
+    }
+}
